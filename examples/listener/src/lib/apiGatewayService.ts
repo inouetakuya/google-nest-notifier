@@ -1,6 +1,6 @@
 import { badData } from '@hapi/boom'
 import * as childProcess from 'child_process'
-import urlJoin from 'proper-url-join'
+import { joinURL } from 'ufo'
 
 interface ApiGatewayOptions {
   region: string
@@ -60,7 +60,7 @@ export const apiGatewayService = {
       `--resource-id ${apiGatewayOptions.resourceId}`,
       `--http-method ${apiGatewayOptions.httpMethod}`,
       `--integration-http-method ${apiGatewayOptions.httpMethod}`,
-      `--uri ${urlJoin(apiGatewayOptions.url, apiGatewayOptions.path)}`,
+      `--uri ${joinURL(apiGatewayOptions.url, apiGatewayOptions.path)}`,
     ]
 
     if (apiGatewayOptions.profile) {
@@ -84,7 +84,7 @@ export const apiGatewayService = {
 
     childProcess.execSync(createDeploymentCommandArray.join(' '))
 
-    return urlJoin(
+    return joinURL(
       `https://${apiGatewayOptions.restApiId}.execute-api.ap-northeast-1.amazonaws.com`,
       apiGatewayOptions.stageName,
       apiGatewayOptions.path,
