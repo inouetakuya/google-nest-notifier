@@ -1,3 +1,4 @@
+import { execSync } from 'child_process'
 import { apiGatewayService } from '../../src/lib/apiGatewayService'
 
 jest.mock('child_process', () => ({ execSync: jest.fn(() => 0) }))
@@ -13,7 +14,7 @@ describe('apiGatewayService', () => {
           restApiId: 'xxxxxxxx',
           resourceId: 'xxxxxxxx',
           httpMethod: 'POST',
-          url: 'https://xxxxxxxx.ngrok-free.app',
+          url: 'https://xxxxxxxx.ngrok-free.app/',
           path: '/notifications',
         })
       })
@@ -21,6 +22,14 @@ describe('apiGatewayService', () => {
       test('returns apiGatewayUrl', () => {
         expect(apiGatewayUrl).toBe(
           'https://xxxxxxxx.execute-api.ap-northeast-1.amazonaws.com/prod/notifications',
+        )
+      })
+
+      test('passes the notification URL to API Gateway', () => {
+        expect(execSync).toHaveBeenCalledWith(
+          expect.stringContaining(
+            '--uri https://xxxxxxxx.ngrok-free.app/notifications',
+          ),
         )
       })
     })
